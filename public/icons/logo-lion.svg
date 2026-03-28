@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <!-- Mane outer -->
+  <circle cx="24" cy="22" r="17" fill="#C9956C" opacity="0.2"/>
+  <!-- Mane mid -->
+  <circle cx="24" cy="22" r="13" fill="#C9956C" opacity="0.35"/>
+  <!-- Face -->
+  <circle cx="24" cy="23" r="9" fill="#C9956C"/>
+  <!-- Eyes -->
+  <circle cx="21" cy="21" r="1.5" fill="#2A1F14"/>
+  <circle cx="27" cy="21" r="1.5" fill="#2A1F14"/>
+  <!-- Nose bridge -->
+  <rect x="23.25" y="22.5" width="1.5" height="2" rx="0.75" fill="#2A1F14"/>
+  <!-- Nose -->
+  <ellipse cx="24" cy="25" rx="2.5" ry="1.5" fill="#2A1F14"/>
+  <!-- Muzzle highlight -->
+  <ellipse cx="24" cy="25.5" rx="1.8" ry="1" fill="#C9956C" opacity="0.5"/>
+  <!-- Crown -->
+  <path d="M18 14 L20 10 L24 13 L28 10 L30 14" stroke="#C9956C" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+  <!-- Ears -->
+  <path d="M15 17 L13 12 L19 16" fill="#C9956C"/>
+  <path d="M33 17 L35 12 L29 16" fill="#C9956C"/>
+</svg>
