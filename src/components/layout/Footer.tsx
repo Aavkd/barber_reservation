@@ -1,6 +1,9 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import { useCookieConsent } from "@/components/layout/CookieBanner";
 
 const navLinks = [
   { href: "/services", label: "Services" },
@@ -10,9 +13,11 @@ const navLinks = [
 ];
 
 export function Footer() {
+  const { resetConsent } = useCookieConsent();
+
   return (
     <footer className="bg-brand-black border-t border-brand-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24 lg:py-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-16">
           {/* Col 1 — Logo + tagline */}
           <div className="flex flex-col gap-4">
@@ -84,12 +89,21 @@ export function Footer() {
             © 2025 BarberShop — Nanterre · Réalisé par{" "}
             <span className="text-brand-gold">Agence</span>
           </p>
-          <Link
-            href="/mentions-legales"
-            className="font-inter text-brand-charcoal text-xs hover:text-brand-gold transition-colors duration-200 underline underline-offset-2"
-          >
-            Mentions légales
-          </Link>
+          <div className="flex items-center gap-4">
+            <button
+              onClick={resetConsent}
+              className="font-inter text-brand-charcoal text-xs hover:text-brand-gold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-gold"
+              aria-label="Modifier mes préférences de cookies"
+            >
+              Modifier mes préférences
+            </button>
+            <Link
+              href="/mentions-legales"
+              className="font-inter text-brand-charcoal text-xs hover:text-brand-gold transition-colors duration-200 underline underline-offset-2"
+            >
+              Mentions légales
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

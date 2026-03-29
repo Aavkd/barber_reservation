@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { ServicesGrid } from "@/components/services/ServicesGrid";
+import { FAQSection } from "@/components/sections/FAQSection";
 import { buttonVariants } from "@/lib/button-variants";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
@@ -41,6 +42,8 @@ export default function ServicesPage() {
       </section>
 
       <ServicesGrid />
+
+      <FAQSection />
 
       <section className="py-16 lg:py-20" style={{ backgroundColor: "#2A1F14" }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">

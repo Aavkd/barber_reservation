@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ZoomIn, X, ChevronLeft, ChevronRight } from "lucide-react";
@@ -67,8 +67,11 @@ const lightboxVariants = {
   exit: { opacity: 0, scale: 0.92, transition: { duration: 0.2 } },
 };
 
+const SWIPE_THRESHOLD = 50;
+
 export function Gallery() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const touchStartX = useRef<number | null>(null);
 
   const close = useCallback(() => setLightboxIndex(null), []);
 
@@ -83,6 +86,21 @@ export function Gallery() {
       i === null ? null : (i + 1) % galleryImages.length
     );
   }, []);
+
+  const handleTouchStart = useCallback((e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+  }, []);
+
+  const handleTouchEnd = useCallback(
+    (e: React.TouchEvent) => {
+      if (touchStartX.current === null) return;
+      const delta = touchStartX.current - e.changedTouches[0].clientX;
+      if (delta > SWIPE_THRESHOLD) next();
+      else if (delta < -SWIPE_THRESHOLD) prev();
+      touchStartX.current = null;
+    },
+    [next, prev]
+  );
 
   useEffect(() => {
     if (lightboxIndex === null) return;
@@ -157,6 +175,8 @@ export function Gallery() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
           >
             <div
               className="absolute inset-0 bg-black/90 backdrop-blur-sm"
@@ -183,7 +203,7 @@ export function Gallery() {
             </motion.div>
 
             <button
-              className="absolute top-4 right-4 z-20 p-2 text-brand-cream hover:text-brand-gold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
+              className="absolute top-4 right-4 z-20 p-2 text-brand-cream hover:text-brand-gold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold min-h-[44px] min-w-[44px] flex items-center justify-center"
               onClick={close}
               aria-label="Fermer"
             >
@@ -191,7 +211,7 @@ export function Gallery() {
             </button>
 
             <button
-              className="absolute left-4 top-1/2 -translate-y-1/2 z-20 p-2 text-brand-cream hover:text-brand-gold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
+              className="absolute left-4 top-1/2 -translate-y-1/2 z-20 p-2 text-brand-cream hover:text-brand-gold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold min-h-[44px] min-w-[44px] flex items-center justify-center"
               onClick={prev}
               aria-label="Image précédente"
             >
@@ -199,7 +219,7 @@ export function Gallery() {
             </button>
 
             <button
-              className="absolute right-4 top-1/2 -translate-y-1/2 z-20 p-2 text-brand-cream hover:text-brand-gold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
+              className="absolute right-4 top-1/2 -translate-y-1/2 z-20 p-2 text-brand-cream hover:text-brand-gold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold min-h-[44px] min-w-[44px] flex items-center justify-center"
               onClick={next}
               aria-label="Image suivante"
             >

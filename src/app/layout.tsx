@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { CookieBanner } from "@/components/layout/CookieBanner";
+import { MobileBookingBar } from "@/components/layout/MobileBookingBar";
+import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 
 export const metadata: Metadata = {
   title: "BarberShop Nanterre — Coupe & Barbe dès 15€ | 92000",
@@ -87,6 +90,9 @@ export default function RootLayout({
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />
+          <MobileBookingBar />
+          <WhatsAppButton />
+          <CookieBanner />
         </body>
     </html>
   );

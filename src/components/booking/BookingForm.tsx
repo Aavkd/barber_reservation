@@ -294,7 +294,7 @@ export function BookingForm() {
                           disabled={past}
                           onClick={() => setValue("timeSlot", slot, { shouldValidate: true })}
                           className={cn(
-                            "py-2 px-1 rounded-sm font-inter text-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold",
+                            "py-2 px-1 rounded-sm font-inter text-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold min-h-[44px]",
                             selected
                               ? "bg-brand-gold text-brand-wood font-semibold"
                               : past

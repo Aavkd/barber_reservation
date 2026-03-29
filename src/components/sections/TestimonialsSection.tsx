@@ -89,16 +89,20 @@ export function TestimonialsSection() {
           </div>
 
           {/* Dots */}
-          <div className="flex justify-center gap-2 mt-6">
+          <div className="flex justify-center gap-0 mt-6">
             {reviews.map((_, i) => (
               <button
                 key={i}
                 onClick={() => { setCurrent(i); setPaused(true); }}
                 aria-label={`Avis ${i + 1}`}
-                className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                  i === current ? "bg-brand-gold w-5" : "bg-brand-charcoal hover:bg-brand-cream/40"
-                }`}
-              />
+                className="p-3 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold rounded-sm min-h-[44px] min-w-[44px]"
+              >
+                <span
+                  className={`block rounded-full transition-all duration-300 h-2 ${
+                    i === current ? "bg-brand-gold w-5" : "bg-brand-charcoal hover:bg-brand-cream/40 w-2"
+                  }`}
+                />
+              </button>
             ))}
           </div>
         </div>
